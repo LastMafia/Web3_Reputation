@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 Project Reputation Tracker</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6366f1;
+    --secondary-color: #8b5cf6;
+    --dark-bg: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --success: #10b981;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.tagline {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.hero {
+    text-align: center;
+    padding: 4rem 0;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.projects-section {
+    padding: 4rem 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+.project-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+.project-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+}
+
+.project-status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: rgba(99, 102, 241, 0.2);
+    border: 1px solid var(--primary-color);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--primary-color);
+}
+
+.ratings-summary {
+    margin: 1.5rem 0;
+}
+
+.overall-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.rating-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.rating-stars {
+    color: #fbbf24;
+    font-size: 1.2rem;
+}
+
+.rating-count {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.rating-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.rating-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.rating-label {
+    color: var(--text-secondary);
+}
+
+.rating-value {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rating-bar {
+    width: 80px;
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.rating-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transition: width 0.3s ease;
+}
+
+.rating-score {
+    color: var(--text-primary);
+    font-weight: 600;
+    min-width: 30px;
+}
+
+.rate-button {
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.rate-button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--text-primary);
+}
+
+.modal-content h2 {
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.rating-category {
+    margin-bottom: 2rem;
+}
+
+.rating-category label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.stars {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 2rem;
+}
+
+.star {
+    cursor: pointer;
+    color: var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.star:hover,
+.star.active {
+    color: #fbbf24;
+    transform: scale(1.1);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--dark-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: inherit;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.footer {
+    background: rgba(15, 23, 42, 0.8);
+    border-top: 1px solid var(--border-color);
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.success-message {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid var(--success);
+    color: var(--success);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2rem;
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Web3 Project Reputation Tracker</h1>
+            <p class="tagline">Community-Driven Ratings for Crypto Projects</p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Rate Projects. Hold Teams Accountable.</h2>
+            <p>Track how Web3 projects deliver on their promises</p>
+        </div>
+    </section>
+
+    <section class="projects-section">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <div class="modal" id="ratingModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2 id="modalProjectName">Rate Project</h2>
+            <form id="ratingForm">
+                <input type="hidden" id="projectId">
+                <div class="rating-category">
+                    <label>Airdrop Score</label>
+                    <div class="stars" data-category="airdrop">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" id="airdrop" value="0">
+                </div>
+                <div class="rating-category">
+                    <label>Transparency Score</label>
+                    <div class="stars" data-category="transparency">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" id="transparency" value="0">
+                </div>
+                <div class="rating-category">
+                    <label>Roadmap Score</label>
+                    <div class="stars" data-category="roadmap">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" id="roadmap" value="0">
+                </div>
+                <div class="rating-category">
+                    <label>Community Score</label>
+                    <div class="stars" data-category="community">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" id="community" value="0">
+                </div>
+                <div class="rating-category">
+                    <label>Trust Score</label>
+                    <div class="stars" data-category="trust">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" id="trust" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="comment">Your Comment (Optional)</label>
+                    <textarea id="comment" rows="4" placeholder="Share your experience..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Rating</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Web3 Project Reputation Tracker</p>
+        </div>
+    </footer>
+
+    <script>
+const projects = [
+    {
+        id: 1,
+        name: "Aztec",
+        logo: "assets/aztec.jpg",
+        status: "Active",
+        ratings: { airdrop: 0, transparency: 0, roadmap: 0, community: 0, trust: 0 },
+        ratingCount: 0
+    },
+    {
+        id: 2,
+        name: "Espresso",
+        logo: "assets/espresso.jpg",
+        status: "Active",
+        ratings: { airdrop: 0, transparency: 0, roadmap: 0, community: 0, trust: 0 },
+        ratingCount: 0
+    },
+    {
+        id: 3,
+        name: "MegaETH",
+        logo: "assets/megaeth.jpg",
+        status: "Active",
+        ratings: { airdrop: 0, transparency: 0, roadmap: 0, community: 0, trust: 0 },
+        ratingCount: 0
+    },
+    {
+        id: 4,
+        name: "Monad",
+        logo: "assets/monad.jpg",
+        status: "Active",
+        ratings: { airdrop: 0, transparency: 0, roadmap: 0, community: 0, trust: 0 },
+        ratingCount: 0
+    },
+    {
+        id: 5,
+        name: "OpenMind",
+        logo: "assets/openmind.jpg",
+        status: "Active",
+        ratings: { airdrop: 0, transparency: 0, roadmap: 0, community: 0, trust: 0 },
+        ratingCount: 0
+    }
+];
+
+function loadProjects() {
+    const saved = localStorage.getItem('projects');
+    return saved ? JSON.parse(saved) : projects;
+}
+
+function saveProjects(data) {
+    localStorage.setItem('projects', JSON.stringify(data));
+}
+
+let currentProjects = loadProjects();
+
+function calculateAverage(ratings) {
+    const values = Object.values(ratings);
+    return (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1);
+}
+
+function generateStars(rating) {
+    const full = Math.floor(rating);
+    const half = rating % 1 >= 0.5;
+    let stars = '★'.repeat(full);
+    if (half) stars += '⯨';
+    stars += '☆'.repeat(5 - Math.ceil(rating));
+    return stars;
+}
+
+function renderProjects() {
+    const grid = document.getElementById('projectsGrid');
+    grid.innerHTML = '';
+    
+    currentProjects.forEach(project => {
+        const avg = calculateAverage(project.ratings);
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+            <div class="project-header">
+                <img src="${project.logo}" alt="${project.name}" class="project-logo" 
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%236366f1%22 width=%22100%22 height=%22100%22/%3E%3Ctext fill=%22white%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 font-size=%2228%22 font-weight=%22bold%22%3E${project.name.charAt(0)}%3C/text%3E%3C/svg%3E'">
+                <div class="project-info">
+                    <h3>${project.name}</h3>
+                    <span class="project-status">${project.status}</span>
+                </div>
+            </div>
+            <div class="ratings-summary">
+                <div class="overall-rating">
+                    <span class="rating-number">${avg}</span>
+                    <span class="rating-stars">${generateStars(parseFloat(avg))}</span>
+                </div>
+                <div class="rating-count">${project.ratingCount} rating${project.ratingCount !== 1 ? 's' : ''}</div>
+                <div class="rating-breakdown">
+                    ${Object.entries(project.ratings).map(([key, val]) => `
+                        <div class="rating-item">
+                            <span class="rating-label">${key.charAt(0).toUpperCase() + key.slice(1)}</span>
+                            <div class="rating-value">
+                                <div class="rating-bar">
+                                    <div class="rating-bar-fill" style="width: ${(val / 5) * 100}%"></div>
+                                </div>
+                                <span class="rating-score">${val.toFixed(1)}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            <button class="rate-button" onclick="openRatingModal(${project.id})">Rate This Project</button>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function openRatingModal(id) {
+    const project = currentProjects.find(p => p.id === id);
+    document.getElementById('modalProjectName').textContent = `Rate ${project.name}`;
+    document.getElementById('projectId').value = id;
+    document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('input[type="hidden"]').forEach(i => i.value = '0');
+    document.getElementById('ratingForm').reset();
+    document.getElementById('ratingModal').classList.add('active');
+}
+
+document.getElementById('closeModal').addEventListener('click', () => {
+    document.getElementById('ratingModal').classList.remove('active');
+});
+
+window.addEventListener('click', (e) => {
+    if (e.target.id === 'ratingModal') {
+        document.getElementById('ratingModal').classList.remove('active');
+    }
+});
+
+document.querySelectorAll('.stars').forEach(container => {
+    const category = container.dataset.category;
+    container.querySelectorAll('.star').forEach(star => {
+        star.addEventListener('click', () => {
+            const value = parseInt(star.dataset.value);
+            document.getElementById(category).value = value;
+            container.querySelectorAll('.star').forEach((s, i) => {
+                s.classList.toggle('active', i < value);
+            });
+        });
+    });
+});
+
+document.getElementById('ratingForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = parseInt(document.getElementById('projectId').value);
+    const ratings = {
+        airdrop: parseInt(document.getElementById('airdrop').value),
+        transparency: parseInt(document.getElementById('transparency').value),
+        roadmap: parseInt(document.getElementById('roadmap').value),
+        community: parseInt(document.getElementById('community').value),
+        trust: parseInt(document.getElementById('trust').value)
+    };
+    
+    if (Object.values(ratings).some(v => !v)) {
+        alert('Please rate all categories!');
+        return;
+    }
+    
+    const idx = currentProjects.findIndex(p => p.id === id);
+    if (idx !== -1) {
+        const project = currentProjects[idx];
+        const count = project.ratingCount;
+        Object.keys(ratings).forEach(key => {
+            project.ratings[key] = ((project.ratings[key] * count) + ratings[key]) / (count + 1);
+        });
+        project.ratingCount++;
+        saveProjects(currentProjects);
+        
+        const msg = document.createElement('div');
+        msg.className = 'success-message';
+        msg.textContent = 'Thank you! Your rating has been submitted.';
+        document.querySelector('.modal-content').insertBefore(msg, document.querySelector('.modal-content').firstChild);
+        
+        setTimeout(() => {
+            msg.remove();
+            document.getElementById('ratingModal').classList.remove('active');
+            renderProjects();
+        }, 2000);
+    }
+});
+
+renderProjects();
+    </script>
+</body>
+</html>
